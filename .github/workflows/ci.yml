@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, devops]
+    branches: [main, dev_dasith_docker]
   pull_request:
 
 jobs:
