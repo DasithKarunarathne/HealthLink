@@ -56,6 +56,7 @@ jobs:
           - patient-service
           - payment-service
           - telemedicine-service
+          - frontend
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
