@@ -6,7 +6,7 @@ ARG VITE_STRIPE_PUBLISHABLE_KEY
 ENV VITE_STRIPE_PUBLISHABLE_KEY=$VITE_STRIPE_PUBLISHABLE_KEY
 
 COPY package*.json ./
-RUN npm ci
+RUN npm install -g npm@11 && npm ci
 
 COPY . .
 RUN npm run build
