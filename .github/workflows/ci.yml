@@ -2,17 +2,23 @@ name: CI
 
 on:
   push:
-    branches: [main, devops]
+    branches: [main, dev_dasith_docker]
   pull_request:
 
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         service:
           - payment-service
           - appointment-service
+          - auth-service
+          - patient-service
+          - doctor-service
+          - notification-service
+          - ai-service
     defaults:
       run:
         working-directory: ${{ matrix.service }}
@@ -37,6 +43,7 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         service:
           - ai-service
